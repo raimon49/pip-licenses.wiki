@@ -1,15 +1,9 @@
 # Migration Guide (v5.4–v5.5 → v6.x)
 
-**Status:** Draft; subject to change (Feedback and questions via GHI-#349)
+**Status:** Live; still subject to change (Feedback and questions via GHI-#349)
 **Scope:** Migration from the v5 series to the v6 series  
-**Reference snapshot:** `v6.0.0b14` (`dev-v6.0`, PR #392)  
+**Reference snapshot:** `v6.0.0`  
 **Audience:** Users of the `pip-licenses` command-line tool and contributors maintaining integrations/forks
-
-> [!IMPORTANT]
-> This guide describes a development pre-release and includes tentative plans.
-> Options, defaults, warnings, output, and deprecation timing may change before
-> `v6.0.0`. Check `pip-licenses --help` and the release notes for the exact
-> version you use.
 
 ---
 
