@@ -1,4 +1,4 @@
-# DRAFT Migration Guide (v5.4–v5.5 → v6.x)
+# Migration Guide (v5.4–v5.5 → v6.x)
 
 **Status:** Draft; subject to change (Feedback and questions via GHI-#349)
 **Scope:** Migration from the v5 series to the v6 series  
