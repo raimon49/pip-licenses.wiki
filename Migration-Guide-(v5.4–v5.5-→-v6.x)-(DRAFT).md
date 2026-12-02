@@ -1,0 +1,1 @@
+With the release of the latest `v6.0.0` version, the [migration guide (Draft)](https://github.com/raimon49/pip-licenses/wiki/Migration-Guide-(v5.4–v5.5-→-v6.x)) has been moved to [Migration Guide](https://github.com/raimon49/pip-licenses/wiki/Migration-Guide-(v5.4–v5.5-→-v6.x))
