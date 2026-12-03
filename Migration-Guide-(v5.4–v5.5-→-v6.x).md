@@ -545,10 +545,8 @@ This guide is a working document for the v6 series; it does not establish a
 long-term support policy or a finalized v6 deprecation schedule.
 
 The v6 release plan, including any LTS or break-fix release, remains to be
-decided. See [issue #347](https://github.com/raimon49/pip-licenses/issues/347)
-for the related discussion. Until that plan is confirmed, do not interpret this
-guide as a commitment to support a particular v5 or v6 release until a
-specified date.
+decided. Do not interpret this guide as a commitment to support a particular v5 or v6 release until a
+specified **date**.
 
 For release-specific behavior, consult:
 
@@ -559,6 +557,10 @@ For release-specific behavior, consult:
   status of a supported Python API.
 - [GHI-349](https://github.com/raimon49/pip-licenses/issues/349) for the
   status of this document.
+
+
+See also
+- [GHI-462](https://github.com/raimon49/pip-licenses/issues/462) (Q&A about complex `Requires-Python` metadata in 6.0.0)
 
 ---
 
