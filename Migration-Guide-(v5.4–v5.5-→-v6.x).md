@@ -183,7 +183,10 @@ See [Configuration values](#configuration-values) for compatibility details.
 | `--with-versions` / `--without-versions` | Include or omit package versions. |
 
 The v6.0 compatibility path also accepts some earlier singular or negative
-forms, including `--with-description` and `--no-version`.
+forms, including `--with-description` and `--no-version`. These will eventually be phased out.
+
+> [!NOTE]
+> :construction: Many outputs (especially the JSON format) have transitioned from `string` to `array` (e.g., list of strings). There are plans to add _versioned_ output schemas eventually, but for now many outputs are still migrating from fixed string to _zero or more strings_ (exact types depends somewhat on format). See [JSON Author Values](#json-author-values) for migration tips.
 
 #### File and path controls
 
@@ -474,6 +477,48 @@ intend to deploy. Check for:
 If downstream behavior depends on a field, select its file/path options
 explicitly where supported and add a regression test for the expected report
 shape.
+
+> [!TIP]
+> ## JSON `Author` values
+>
+> In v6.0.1, the `Author` field in JSON output changed from a string to a list of strings. A field with one author is still represented as a list, so consumers that call string methods such as `.strip()` directly on `Author` may need to be updated.
+>
+> For example, code that expects a string:
+>
+> ```python
+> author = package["Author"].strip()
+> ```
+>
+> can fail when `Author` is a list. If your workflow needs a single display string, normalize the value first and then process each author:
+>
+> ```python
+> import json
+>
+> from piplicenses.output.tables import _handle_multiple_value_field
+>
+> with open("licenses.json", encoding="utf-8") as file:
+>     packages = json.load(file)
+>
+> for package in packages:
+>     raw_authors = package.get("Author", [])
+>
+>     # Accept both the v6 list form and a legacy string value.
+>     if isinstance(raw_authors, str):
+>         raw_authors = [raw_authors]
+>
+>     # Use a plural key so the helper returns a list.
+>     normalized = _handle_multiple_value_field("authors", iter(raw_authors))
+>     authors = normalized if isinstance(normalized, list) else [normalized]
+>
+>     author_text = ", ".join(
+>         author.strip() for author in authors if author.strip()
+>     )
+>     print(author_text)
+> ```
+>
+> `_handle_multiple_value_field` is an internal helper, not a supported public API, and its behavior or location may change. It currently normalizes plural fields to lists (and sorts their values); an empty plural field falls back to `["UNKNOWN"]`. The helper determines whether a field is plural from its key, so pass a plural name such as `"authors"`, not the JSON key `"Author"`.
+>
+> If your integration requires a long-term compatibility guarantee, keep the normalization in your own adapter rather than depending on this private helper. In either case, treat multi-value fields as collections and apply string operations to their individual values—not to the collection itself.
 
 ### Programmatic use
 
