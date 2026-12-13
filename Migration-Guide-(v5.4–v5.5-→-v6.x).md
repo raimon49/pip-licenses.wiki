@@ -473,6 +473,7 @@ intend to deploy. Check for:
 - Differences between metadata expressions, classifiers, and older license
   labels.
 - Changes to whether paths are included.
+- un-guarded metadata values with special meaning to the downstream behavior (e.g., scripts in HTML, formulas in CSV, etc.)
 
 If downstream behavior depends on a field, select its file/path options
 explicitly where supported and add a regression test for the expected report
@@ -606,6 +607,7 @@ For release-specific behavior, consult:
 
 See also
 - [GHI-462](https://github.com/raimon49/pip-licenses/issues/462) (Q&A about complex `Requires-Python` metadata in 6.0.0)
+- [GHI-490](https://github.com/raimon49/pip-licenses/issues/462) (user-reports about un-guarded interactions between CSV and downstream parsing)
 
 ---
 
