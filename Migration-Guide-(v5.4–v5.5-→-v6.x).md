@@ -2,8 +2,14 @@
 
 **Status:** Live; still subject to change (Feedback and questions via GHI-#349)
 **Scope:** Migration from the v5 series to the v6 series  
-**Reference snapshot:** `v6.0.0`  
+**Reference snapshot:** `v6.0.0`
 **Audience:** Users of the `pip-licenses` command-line tool and contributors maintaining integrations/forks
+
+---
+
+> [!TIP]
+> **Looking for Known Bugs?**
+> There are [![Known Confirmed Bugs](https://img.shields.io/github/issues/raimon49/pip-licenses/bug?label=Known%20Confirmed%20Bugs)](https://github.com/raimon49/pip-licenses/issues?q=is%3Aissue+state%3Aopen+%28type%3ABug+OR+label%3Abug%29)
 
 ---
 
